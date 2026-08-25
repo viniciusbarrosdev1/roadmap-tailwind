@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nível 1 — Layout Básico</title>
+    <link rel="stylesheet" href="../dist/output.css" />
+  </head>
+  <body>
+    <div
+      class="max-w-2xl mx-auto mt-10 p-6 bg-slate-100 border border-slate-300 rounded-lg font-sans text-slate-800"
+    >
+      <h1 class="text-xl font-bold mb-3">Nível 1 — Layout Básico</h1>
+      <p class="mb-4 text-sm text-slate-600">
+        Apague este bloco quando quiser e pratique livremente abaixo. Objetivo:
+        dominar box model e posicionamento.
+      </p>
+
+      <h2 class="font-semibold mt-4 mb-1">Box Model</h2>
+      <ul class="list-disc list-inside text-sm space-y-1">
+        <li><code>p-*, px-*, py-*, pt/pr/pb/pl-*</code> — padding</li>
+        <li><code>m-*, mx-*, my-*, -m-*</code> — margin (inclui negativa)</li>
+        <li><code>w-*, h-*, min-w-*, max-w-*, min-h-*, max-h-*</code></li>
+        <li><code>size-*</code> — atalho para w+h iguais (v4)</li>
+        <li><code>border, border-*, border-{color}</code></li>
+        <li>
+          <code>rounded-*</code> — geral e cantos individuais (<code
+            >rounded-t-*, rounded-tl-*</code
+          >)
+        </li>
+        <li>
+          <code>box-border</code> vs <code>box-content</code> — entenda a
+          diferença
+        </li>
+      </ul>
+
+      <h2 class="font-semibold mt-4 mb-1">Display e Posicionamento</h2>
+      <ul class="list-disc list-inside text-sm space-y-1">
+        <li><code>block, inline-block, inline, hidden</code></li>
+        <li><code>relative, absolute, fixed, sticky</code></li>
+        <li><code>top/right/bottom/left-*, inset-*</code></li>
+        <li><code>z-*</code></li>
+        <li><code>overflow-*</code> (hidden, scroll, auto, visible)</li>
+      </ul>
+    </div>
+
+    <!-- seu exercício aqui -->
+
+    <div class="mt-20 flex justify-center">
+      <a href="" class="bg-green-500 p-2 rounded-xl text-white"
+        >Clique em Mim</a
+      >
+    </div>
+
+    <!-- ================================================= -->
+    <!-- EXERCÍCIO: margin negativa (-m-*)                  -->
+    <!-- ================================================= -->
+    <div
+      class="max-w-2xl mx-auto mt-20 p-6 bg-amber-50 border border-amber-300 rounded-lg"
+    >
+      <h2 class="font-bold mb-1">Margin negativa</h2>
+      <p class="text-sm text-slate-600 mb-6">
+        Margin positiva EMPURRA elementos pra longe. Margin negativa PUXA
+        elementos pra perto (ou pra cima/esquerda), a ponto de sobrepor outros
+        elementos ou "vazar" pra fora do pai. Compare os três exemplos abaixo.
+      </p>
+
+      <!-- Exemplo 1: sem margin negativa, caixas separadas normalmente -->
+      <p class="text-xs font-semibold text-slate-500 mb-2">
+        1. Normal — sem margin negativa (mx-2 comum)
+      </p>
+      <div class="flex mb-8">
+        <div
+          class="size-16 rounded-full bg-blue-500 border-4 border-white mx-2"
+        ></div>
+        <div
+          class="size-16 rounded-full bg-blue-500 border-4 border-white mx-2"
+        ></div>
+        <div
+          class="size-16 rounded-full bg-blue-500 border-4 border-white mx-2"
+        ></div>
+      </div>
+
+      <!-- Exemplo 2: -ml-* criando efeito "stack de avatares" -->
+      <p class="text-xs font-semibold text-slate-500 mb-2">
+        2. Com <code>-ml-6</code> — efeito "stack de avatares"
+      </p>
+      <div class="flex mb-8">
+        <div
+          class="size-16 rounded-full bg-purple-500 border-4 border-white"
+        ></div>
+        <div
+          class="size-16 rounded-full bg-purple-500 border-4 border-white -ml-6"
+        ></div>
+        <div
+          class="size-16 rounded-full bg-purple-500 border-4 border-white -ml-6"
+        ></div>
+      </div>
+
+      <!-- Exemplo 3: -mt-* puxando um card pra fora do pai, "vazando" pra cima -->
+      <p class="text-xs font-semibold text-slate-500 mb-2">
+        3. Com <code>-mt-10</code> — puxando o card pra fora do container pai
+      </p>
+      <div
+        class="h-24 bg-slate-200 rounded-lg flex items-end justify-center overflow-visible"
+      >
+        <div
+          class="w-40 -mt-10 p-4 bg-white shadow-lg rounded-lg text-center text-sm"
+        >
+          Eu "vazei" pra cima do container cinza
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 mt-6">
+        Desafios: troque <code>-ml-6</code> por <code>-ml-10</code> e veja o
+        overlap aumentar. Troque por <code>ml-6</code> (sem o menos) e veja a
+        diferença. No exemplo 3, tente <code>-mt-20</code> e veja o card escapar
+        quase inteiro do container.
+      </p>
+    </div>
+
+    <div class="pt-10 flex flex-col items-center justify-center">
+      <!-- 1 -->
+      <div class="my-2 flex flex-col justify-center">
+        <div>
+          <h1 class="font-bold text-xl m-2">As três esferas do Dragão</h1>
+        </div>
+        <div class="flex justify-center gap-2">
+          <div class="size-18 bg-yellow-500 rounded-full"></div>
+          <div class="size-18 bg-yellow-500 rounded-full"></div>
+          <div class="size-18 bg-yellow-500 rounded-full"></div>
+        </div>
+      </div>
+      <!-- 2 -->
+
+      <div class="my-2">
+        <div class="my-2 flex flex-col justify-center">
+          <div class="flex flex-col justify-center items-center">
+            <h1 class="font-bold text-xl">As três esferas do Dragão</h1>
+            <span class="font-light text-gray-500 mb-1">
+              Só que uma em cima da outra
+            </span>
+          </div>
+          <div class="flex justify-center">
+            <div
+              class="size-18 bg-yellow-500 rounded-full border-5 border-white"
+            ></div>
+            <div
+              class="size-18 bg-yellow-500 rounded-full -ml-8 border-5 border-white"
+            ></div>
+            <div
+              class="size-18 bg-yellow-500 rounded-full -ml-8 border-5 border-white"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================= -->
+    <!-- EXERCÍCIO: w-*, h-*, min-*, max-*                  -->
+    <!-- ================================================= -->
+    <div
+      class="max-w-2xl mx-auto mt-20 p-6 bg-teal-50 border border-teal-300 rounded-lg"
+    >
+      <h2 class="font-bold mb-1">Width, height, min e max</h2>
+      <p class="text-sm text-slate-600 mb-6">
+        <code>w-*</code>/<code>h-*</code> são valores fixos.
+        <code>min-*</code> é um piso (nunca menos que isso, mas pode crescer).
+        <code>max-*</code>
+        é um teto (nunca mais que isso, mas pode encolher).
+      </p>
+
+      <!-- 1: w-fixo vs w-full max-w -->
+      <p class="text-xs font-semibold text-slate-500 mb-2">
+        1. Arraste a alça (canto inferior direito) do container cinza pra
+        redimensionar e veja a diferença entre largura fixa e largura com teto
+      </p>
+      <div
+        class="resize-x overflow-auto border-2 border-dashed border-slate-400 p-3 mb-3 w-full max-w-full"
+      >
+        <div
+          class="w-64 h-12 bg-blue-500 text-white text-xs flex items-center justify-center rounded mb-2"
+        >
+          w-64 (fixo — ignora o container, pode vazar)
+        </div>
+        <div
+          class="w-full max-w-64 h-12 bg-emerald-500 text-white text-xs flex items-center justify-center rounded"
+        >
+          w-full max-w-64 (flexível até o teto de 256px)
+        </div>
+      </div>
+      <p class="text-xs text-slate-500 mb-8">
+        Repare: a caixa azul sempre tem 256px, não importa o tamanho do
+        container. A verde ocupa 100% do container até um máximo de 256px —
+        depois disso ela para de crescer.
+      </p>
+
+      <!-- 2 e 3: min-h com pouco texto vs max-h + overflow com muito texto -->
+      <p class="text-xs font-semibold text-slate-500 mb-2">
+        2. <code>min-h-32</code> com pouco texto (garante altura mínima) vs.
+        <code>max-h-32 overflow-y-auto</code> com muito texto (trava altura
+        máxima e ativa scroll)
+      </p>
+      <div class="flex gap-4 flex-wrap mb-3">
+        <div
+          class="w-48 min-h-32 p-3 bg-white border border-slate-300 rounded shadow-sm text-sm"
+        >
+          Só um texto curto.
+        </div>
+        <div
+          class="w-48 max-h-32 overflow-y-auto p-3 bg-white border border-slate-300 rounded shadow-sm text-sm"
+        >
+          Este card tem um texto bem mais longo, propositalmente grande, só pra
+          forçar o conteúdo a ultrapassar o limite de altura definido e
+          demonstrar o scroll interno acontecendo dentro do card, sem esticar o
+          layout da página inteira.
+        </div>
+      </div>
+      <p class="text-xs text-slate-500 mb-8">
+        O card da esquerda não encolhe abaixo de <code>min-h-32</code>, mesmo
+        tendo pouco texto. O da direita não cresce além de
+        <code>max-h-32</code> — sem o <code>overflow-y-auto</code>, o texto que
+        não coubesse seria simplesmente cortado e escondido.
+      </p>
+
+      <!-- 4: min-w num flex sendo espremido -->
+      <p class="text-xs font-semibold text-slate-500 mb-2">
+        3. Arraste a alça do container abaixo até ficar bem estreito — o item
+        com <code>min-w-32</code> se recusa a encolher além disso
+      </p>
+      <div
+        class="resize-x overflow-auto border-2 border-dashed border-slate-400 p-3 w-full max-w-full"
+      >
+        <div class="flex gap-2">
+          <div
+            class="flex-1 min-w-32 h-12 bg-purple-500 text-white text-xs flex items-center justify-center rounded"
+          >
+            min-w-32
+          </div>
+          <div
+            class="flex-1 h-12 bg-slate-400 text-white text-xs flex items-center justify-center rounded"
+          >
+            sem min-w
+          </div>
+          <div
+            class="flex-1 h-12 bg-slate-400 text-white text-xs flex items-center justify-center rounded"
+          >
+            sem min-w
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Meu exercicio de redimensionamento -->
+    <div
+      class="bg-purple-600 text-white p-4 max-w-[800px] mx-auto my-10 px-10 py-4 rounded-lg border-3 border-purple-700 shadow-xl shadow-purple-500"
+    >
+      <div>
+        <h1 class="font-bold text-lg mb-2 px-3">
+          Meu Exercício de Redimensionamento
+        </h1>
+      </div>
+      <div class="">
+        <span>
+          1. Arraste a alça, o componente azul sempre terá 256px, enquanto o
+          componente verde ocupa 100% do container e ele expande até 256px
+        </span>
+      </div>
+      <div
+        class="my-5 resize overflow-auto bg-purple-800 rounded-xl px-auto h-[150px] p-4"
+      >
+        <div
+          class="bg-purple-500 w-70 text-xs h-12 rounded-xl flex items-center justify-center mb-5"
+        >
+          w-70 (fixo — ignora o container, pode vazar)
+        </div>
+        <div
+          class="w-full max-w-70 bg-purple-500 text-xs h-12 rounded-xl flex items-center justify-center"
+        >
+          w-full max-w-70 (flexível até o teto de 280px)
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div>
+        <h1>
+          2. min-h-32 com pouco texto (garante altura mínima) vs. max-h-32
+          overflow-y-auto com muito texto (trava altura máxima e ativa scroll)
+        </h1>
+      </div>
+      <div
+        class="my-5 resize overflow-auto bg-purple-800 rounded-xl px-auto p-4"
+      >
+        <div class="p-2 min-h-30 mb-4 bg-purple-400 p-2 text-xs rounded-xl w-48">
+          Texto Curto.
+        </div>
+
+        <div class="p-2 max-h-30 overflow-y-auto bg-purple-400 p-2 text-xs rounded-xl w-48">
+          Este card tem um texto bem mais longo, propositalmente grande, só pra
+          forçar o conteúdo a ultrapassar o limite de altura definido e
+          demonstrar o scroll interno acontecendo dentro do card, sem esticar o
+          layout da página inteira.
+        </div>
+      </div>
+    </div>
+
+    <div class="m-40"></div>
+  </body>
+</html>
